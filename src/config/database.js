@@ -1,0 +1,17 @@
+const { Pool } = require('pg');
+
+// Criar conexão com PostgreSQL usando .env
+const pool = new Pool({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+});
+
+// Testar conexão (opcional, mas recomendado)
+pool.connect()
+  .then(() => console.log('✅ Conectado ao PostgreSQL'))
+  .catch(err => console.error('❌ Erro ao conectar no banco:', err));
+
+module.exports = pool;

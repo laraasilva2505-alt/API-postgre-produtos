@@ -1,0 +1,49 @@
+body {
+  font-family: Arial;
+  background: #fff;
+  text-align: center;
+}
+
+h1 {
+  color: #e91e63;
+}
+
+.home {
+  margin-top: 100px;
+}
+
+.btn {
+  padding: 10px 20px;
+  background: #e91e63;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+form {
+  margin: 20px;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+  background: #e91e63;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card {
+  border: 1px solid #eee;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 8px;
+}
