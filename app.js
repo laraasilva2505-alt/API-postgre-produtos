@@ -6,6 +6,8 @@
 require('dotenv').config();
 
 const express = require('express');
+const cors = require('cors'); // 🔥 IMPORTANTE
+
 const app = express();
 
 // Porta vem do .env, ou usa 3000 como padrão
@@ -15,10 +17,13 @@ const PORT = process.env.PORT || 3000;
 // MIDDLEWARES
 // ============================================================
 
-// 🔥 ADICIONAR ESTE (FRONT-END)
+// 🔥 LIBERAR CORS (ESSENCIAL PRO FRONT)
+app.use(cors());
+
+// 🔥 SERVIR ARQUIVOS ESTÁTICOS (opcional)
 app.use(express.static('public'));
 
-// 🔥 JÁ EXISTE (JSON)
+// 🔥 JSON
 app.use(express.json());
 
 // ============================================================
@@ -28,7 +33,7 @@ app.use(express.json());
 const produtoRoutes = require('./src/routes/produtoRoutes');
 app.use('/produtos', produtoRoutes);
 
-// Rota raiz agora pode servir o index.html automaticamente
+// Rota raiz
 app.get('/', (req, res) => {
   res.json({ 
     mensagem: 'API de Produtos com PostgreSQL',
