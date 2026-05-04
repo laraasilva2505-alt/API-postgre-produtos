@@ -1,145 +1,107 @@
-/* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* FUNDO GERAL */
-body {
-  background: linear-gradient(135deg, #ffe4ec, #ffd6e8);
-  color: #333;
-  min-height: 100vh;
-}
-
-/* HEADER */
-header {
-  background: linear-gradient(135deg, #ff4d88, #ff80aa);
-  color: white;
-  text-align: center;
-  padding: 25px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-}
-
-header h1 {
-  font-size: 2.2rem;
-}
-
-header p {
-  opacity: 0.9;
-  margin-top: 5px;
-}
-
-/* MAIN */
-main {
-  max-width: 900px;
-  margin: 30px auto;
+body { 
+  font-family: Arial;
+  background: #f8f4f0;
+  color: #4a3a2d;
   padding: 20px;
 }
 
-/* SEÇÕES */
-section {
+header { 
+  background: #d4c4a8;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+section { 
   background: white;
   padding: 20px;
-  border-radius: 15px;
-  margin-bottom: 25px;
-  box-shadow: 0 6px 15px rgba(255, 105, 135, 0.2);
+  margin: 20px 0;
+  border: 1px solid #e8d9c8;
 }
 
-/* TÍTULOS */
-section h2 {
-  margin-bottom: 15px;
-  color: #ff4d88;
+h1, h2 { color: #8b475d; }
+
+input { 
+  width: 100%; 
+  padding: 10px; 
+  border: 1px solid #e8d9c8;
+  margin: 10px 0;
 }
 
-/* FORMULÁRIO */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-input, select {
+button { 
   padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ffc1d6;
-  outline: none;
-  transition: 0.2s;
-}
-
-input:focus, select:focus {
-  border-color: #ff4d88;
-  box-shadow: 0 0 5px rgba(255, 77, 136, 0.3);
-}
-
-/* BOTÕES */
-button {
-  padding: 10px;
+  margin: 5px;
   border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #ff4d88, #ff80aa);
   color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
+  background: #8b475d;
 }
 
-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 10px rgba(255, 77, 136, 0.4);
+button.btn-sec { background: #e8d9c8; color: #4a3a2d; }
+button.btn-suc { background: #c89fa2; }
+button.small { padding: 6px 12px; }
+
+table { border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid #e8d9c8; }
+th { background: #d4c4a8; color: white; }
+
+.message { 
+  padding: 12px; 
+  background: #c89fa2;
+  color: white;
+  margin: 10px 0;
+  display: none;
 }
 
-/* LISTA DE PRODUTOS */
-ul {
-  list-style: none;
-  margin-top: 15px;
-}
-
-li {
-  background: #fff0f5;
+.navbar {
+  background: white;
   padding: 12px;
-  border-radius: 10px;
-  margin-bottom: 10px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.nav-links {
   display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #4a3a2d;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #e8d9c8;
+  transition: background 0.2s;
+}
+
+.nav-links a:hover {
+  background: #8b475d;
+  color: white;
+}
+
+.team-row {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.top-row {
   justify-content: space-between;
-  align-items: center;
 }
 
-/* BOTÕES DENTRO DA LISTA */
-.actions {
-  display: flex;
-  gap: 8px;
+.bottom-row {
+  justify-content: center;
 }
 
-.btn-edit {
-  background: #ffb3cc;
+.team-card {
+  flex: 1;
+  max-width: 300px;
+  text-align: center;
 }
 
-.btn-delete {
-  background: #ff4d4d;
-}
-
-/* HOVER BOTÕES */
-.btn-edit:hover {
-  background: #ff80aa;
-}
-
-.btn-delete:hover {
-  background: #ff1a1a;
-}
-
-/* RESPONSIVO */
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 1.6rem;
-  }
-
-  main {
-    padding: 10px;
-  }
-
-  section {
-    padding: 15px;
-  }
+.team-avatar {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 1rem;
 }

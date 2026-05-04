@@ -1,48 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gerenciador de Produtos</title>
-  <link rel="stylesheet" href="script.css">
+  <link rel="stylesheet" href="script.css" />
 </head>
 <body>
-
   <header>
-    <h1>📦 Gerenciador de Produtos</h1>
-    <p>Sistema de cadastro e controle</p>
+    <div class="container-header">
+      <h1>📦 Gerenciador de Produtos</h1>
+      <p class="subtitle">Sistema de Gestão de Produtos</p>
+    </div>
+
+    <!-- CORRIGIDO: Tag <class> removida, estrutura do navbar corrigida -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-links" id="nav-links">
+        <a href="./homep.html">Home</a>
+        <a href="./grupo.html">Grupo</a>
+        <a href="./index.html">Produtos</a>
+      </div>
+    </nav>
   </header>
 
   <main>
+    <div class="container">
 
-    <!-- FORMULÁRIO -->
-    <section>
-      <h2>Adicionar / Editar Produto</h2>
+      <section class="form-section">
+        <h2>Adicionar ou Editar Produto</h2>
+        <form id="produtoForm">
 
-      <form id="formProduto">
-        <input type="text" id="nome" placeholder="Nome" required>
-        <input type="number" id="preco" placeholder="Preço" required>
-        <input type="number" id="estoque" placeholder="Estoque" required>
-        <input type="text" id="categoria" placeholder="Categoria" required>
+          <div class="form-group">
+            <label for="nome">Nome do Produto:</label>
+            <input type="text" id="nome" name="nome"
+                   placeholder="Ex: Notebook Dell Inspiron" required />
+          </div>
 
-        <button type="submit">Salvar</button>
-        <button type="button" onclick="limpar()">Limpar</button>
-      </form>
-    </section>
+          <div class="form-group">
+            <label for="preco">Preço (R$):</label>
+            <input type="number" id="preco" name="preco" step="0.01"
+                   placeholder="0.00" min="0.01" required />
+          </div>
 
-    <!-- LISTA -->
-    <section>
-      <h2>Lista de Produtos</h2>
+          <div class="form-group">
+            <label for="estoque">Estoque:</label>
+            <input type="number" id="estoque" name="estoque" min="0"
+                   placeholder="0" required />
+          </div>
 
-      <div class="busca">
-        <input type="text" id="busca" placeholder="Buscar por categoria">
-        <button onclick="buscar()">Buscar</button>
-        <button onclick="carregar()">Recarregar</button>
-      </div>
+          <div class="form-group">
+            <label for="categoria">Categoria:</label>
+            <input type="text" id="categoria" name="categoria"
+                   placeholder="Ex: Eletrônicos, Roupas, Alimentos" required />
+          </div>
 
-      <div id="lista"></div>
-    </section>
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary">
+              Salvar Produto
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnLimpar">
+              Limpar Formulário
+            </button>
+          </div>
+        </form>
+      </section>
 
+      <section class="list-section">
+        <h2>Lista de Produtos</h2>
+
+        <!-- Controles -->
+        <div class="list-controls">
+          <button class="btn btn-success" id="btnRecarregar">
+            🔄 Recarregar Lista
+          </button>
+          <div class="search-box">
+            <select id="searchType" title="Tipo de busca">
+              <option value="nome">Buscar por Nome</option>
+              <option value="categoria">Buscar por Categoria</option>
+              <option value="id">Buscar por ID</option>
+            </select>
+            <input type="text" id="searchInput"
+                   placeholder="Digite o valor para buscar..." />
+            <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+          </div>
+        </div>
+
+        <div id="loadingMessage" class="message message-info">
+          Carregando produtos...
+        </div>
+        <div id="emptyMessage" class="message message-info">
+          Nenhum produto cadastrado.
+        </div>
+        
+        <div id="produtosList" class="produtos-table-container"></div>
+      </section>
+
+    </div>
   </main>
+
+  <footer>
+    <p>© 2026 - Desenvolvimento de sistemas</p>
+  </footer>
+
+  <!-- Modal de mensagem -->
+  <div id="modalMessage" class="modal-message">
+    <div class="modal-content">
+      <p id="modalText"></p>
+      <button class="btn btn-primary" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

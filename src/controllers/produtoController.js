@@ -1,10 +1,6 @@
 const ProdutoModel = require('../models/produtoModel');
 
-// ============================================================
-// FUNÇÃO: listarTodos (ASSÍNCRONA)
-// ROTA: GET /produtos
-// DESCRIÇÃO: Lista todos os produtos do banco de dados
-// ============================================================
+
 async function listarTodos(req, res) {
   try {
     const produtos = await ProdutoModel.listarTodos();
@@ -17,10 +13,6 @@ async function listarTodos(req, res) {
   }
 }
 
-// ============================================================
-// FUNÇÃO: buscarPorId (ASSÍNCRONA)
-// ROTA: GET /produtos/:id
-// ============================================================
 async function buscarPorId(req, res) {
   try {
     const id = parseInt(req.params.id);
@@ -48,15 +40,9 @@ async function buscarPorId(req, res) {
   }
 }
 
-// ============================================================
-// FUNÇÃO: criar (ASSÍNCRONA)
-// ROTA: POST /produtos
-// ============================================================
 async function criar(req, res) {
   try {
     const { nome, preco, estoque, categoria } = req.body;
-    
-    // Validações
     if (!nome || !preco || !estoque || !categoria) {
       return res.status(400).json({ 
         mensagem: 'Todos os campos são obrigatórios' 
@@ -91,10 +77,6 @@ async function criar(req, res) {
   }
 }
 
-// ============================================================
-// FUNÇÃO: atualizar (ASSÍNCRONA)
-// ROTA: PUT /produtos/:id
-// ============================================================
 async function atualizar(req, res) {
   try {
     const id = parseInt(req.params.id);
@@ -134,10 +116,6 @@ async function atualizar(req, res) {
   }
 }
 
-// ============================================================
-// FUNÇÃO: deletar (ASSÍNCRONA)
-// ROTA: DELETE /produtos/:id
-// ============================================================
 async function deletar(req, res) {
   try {
     const id = parseInt(req.params.id);
@@ -167,10 +145,6 @@ async function deletar(req, res) {
   }
 }
 
-// ============================================================
-// FUNÇÃO: buscarPorCategoria (ASSÍNCRONA)
-// ROTA: GET /produtos/categoria/:categoria
-// ============================================================
 async function buscarPorCategoria(req, res) {
   try {
     const { categoria } = req.params;
@@ -184,14 +158,27 @@ async function buscarPorCategoria(req, res) {
   }
 }
 
-// ============================================================
-// EXPORTAR TODAS AS FUNÇÕES
-// ============================================================
+async function buscarPorNome(req, res) {
+  try {
+    const { nome } = req.params;
+    const produtos = await ProdutoModel.buscarPorNome(nome);
+    res.status(200).json(produtos);
+  } catch (erro) {
+    res.status(500).json({ 
+      mensagem: 'Erro ao buscar produtos por nome',
+      erro: erro.message 
+    });
+  }
+}
+
+
 module.exports = {
   listarTodos,
   buscarPorId,
   criar,
   atualizar,
   deletar,
-  buscarPorCategoria
+  buscarPorCategoria,
+  buscarPorNome 
 };
+
